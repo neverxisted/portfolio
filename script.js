@@ -431,11 +431,11 @@ document.addEventListener('DOMContentLoaded', () => {
       desc: 'A showcase of modern web design standards crafted with semantic HTML5, high-fidelity CSS glassmorphism, interactive terminal emulation, and working email API dispatch — built with zero heavy frameworks for sub-second load times.',
       highlights: [
         'Dynamic accent glow theming with real-time CSS custom property swaps.',
-        'Full working email dispatch via FormSubmit AJAX directly to Gmail inbox.',
+        'Full working email dispatch via Web3Forms directly to Gmail inbox.',
         'Custom interactive shell emulator, 3D card tilts, and particle background canvas.',
         'Fully responsive and mobile accessible with zero layout shifts.'
       ],
-      tags: ['HTML5', 'Modern CSS', 'Vanilla JavaScript', 'FormSubmit API', 'UI/UX']
+      tags: ['HTML5', 'Modern CSS', 'Vanilla JavaScript', 'Web3Forms API', 'UI/UX']
     }
   };
 
@@ -539,7 +539,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // -------------------------------------------------------------
-  // 11. REAL WORKING CONTACT FORM (FormSubmit.co Dispatcher)
+  // 11. REAL WORKING CONTACT FORM (Web3Forms Dispatcher)
   // -------------------------------------------------------------
   const contactForm = document.getElementById('contactForm');
   const submitFormBtn = document.getElementById('submitFormBtn');
@@ -643,27 +643,25 @@ document.addEventListener('DOMContentLoaded', () => {
       submitFormBtn.disabled = true;
 
       try {
-        // Send actual real email via FormSubmit AJAX endpoint to Abdul's Gmail!
-        const response = await fetch('https://formsubmit.co/ajax/rahman2006notfound@gmail.com', {
+        // Send actual real email via Web3Forms endpoint to Abdul's Gmail!
+        const response = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
           body: JSON.stringify({
+            access_key: '88b2c1cb-b4c7-4df5-9eba-d65b784ff867',
             name: name,
             email: email,
-            subject: subject,
-            message: message,
-            _subject: `New Portfolio Message from ${name}: ${subject}`,
-            _template: 'table'
+            subject: `New Portfolio Message from ${name}: ${subject}`,
+            message: message
           })
         });
 
         const data = await response.json();
 
-        
-        if (response.ok && (data.success === 'true' || data.success === true)) {{
+        if (response.ok && (data.success === 'true' || data.success === true)) {
           // Success Feedback
           formAlert.className = 'form-alert success';
           formAlert.innerHTML = `<strong>🎉 Message Sent Successfully!</strong><br>Thank you, ${name}! Your email was dispatched straight to Abdul's Gmail inbox. You'll receive a response within 24 hours.`;
@@ -676,7 +674,7 @@ document.addEventListener('DOMContentLoaded', () => {
           throw new Error(data.message || 'Submission failed');
         }
       } catch (err) {
-        console.warn('FormSubmit AJAX attempt:', err.message);
+        console.warn('Web3Forms attempt:', err.message);
         // Fallback info with mailto trigger
         formAlert.className = 'form-alert error';
         formAlert.innerHTML = `<strong>Notice:</strong> We encountered a network hiccup sending via the API server. <a href="mailto:rahman2006notfound@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}" style="color:#ffffff;text-decoration:underline;">Click here to send directly via your Mail app ↗</a>`;
