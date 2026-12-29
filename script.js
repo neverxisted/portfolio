@@ -1,5 +1,5 @@
 /**
- * Abdul Rahman — Developer Portfolio
+ * Abddul Rahman — Developer Portfolio
  * Interactive Functionality & Real Form Submit Dispatcher
  */
 
