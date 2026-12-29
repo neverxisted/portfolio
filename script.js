@@ -662,7 +662,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const data = await response.json();
 
-        if (response.ok && (data.success === 'true' || data.success === true || data.message)) {
+        
+        if (response.ok && (data.success === 'true' || data.success === true)) {{
           // Success Feedback
           formAlert.className = 'form-alert success';
           formAlert.innerHTML = `<strong>🎉 Message Sent Successfully!</strong><br>Thank you, ${name}! Your email was dispatched straight to Abdul's Gmail inbox. You'll receive a response within 24 hours.`;
@@ -675,7 +676,7 @@ document.addEventListener('DOMContentLoaded', () => {
           throw new Error(data.message || 'Submission failed');
         }
       } catch (err) {
-        console.warn('FormSubmit AJAX attempt:', err);
+        console.warn('FormSubmit AJAX attempt:', err.message);
         // Fallback info with mailto trigger
         formAlert.className = 'form-alert error';
         formAlert.innerHTML = `<strong>Notice:</strong> We encountered a network hiccup sending via the API server. <a href="mailto:rahman2006notfound@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}" style="color:#ffffff;text-decoration:underline;">Click here to send directly via your Mail app ↗</a>`;
